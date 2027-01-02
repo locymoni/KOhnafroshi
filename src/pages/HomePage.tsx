@@ -191,10 +191,19 @@ export default function HomePage({ onNavigate, onOpenChat }: HomePageProps) {
               <Plus className="h-4 w-4" />
               <span className="hidden sm:inline">ثبت آگهی</span>
             </button>
-            {isAdmin && (
+            {isAdmin ? (
               <button
                 onClick={() => onNavigate('admin')}
                 title="پنل مدیریت"
+                className="flex items-center gap-1.5 rounded-xl border border-emerald-900/15 bg-white px-3 py-2 text-xs font-bold text-emerald-900 transition hover:bg-emerald-50"
+              >
+                <Shield className="h-4 w-4" />
+                <span className="hidden sm:inline">مدیریت</span>
+              </button>
+            ) : (
+              <button
+                onClick={() => onNavigate('admin')}
+                title="ورود مدیر"
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-900/15 bg-white text-emerald-900 transition hover:bg-emerald-50"
               >
                 <Shield className="h-4 w-4" />
